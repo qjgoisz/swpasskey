@@ -28,9 +28,16 @@ journalctl --user -u swpasskeyd.service -b -n 30
 如需手册，安装 Arch 的 man-db 后运行 `man swpasskeyctl` 或
 `man -L zh_CN swpasskeyctl`。
 
+## 迁移已有凭据
+
 若迁移已有凭据，保留原有 `$XDG_DATA_HOME/swpasskey`（默认
 `~/.local/share/swpasskey`）和对应的桌面 Secret Service 加密密钥。
 TPM 凭据也需要原来的 TPM 和未重置的 TPM 状态。安装包不会重置 PIN。
 已有凭据却遇到密钥环或 TPM 错误时，先停服务并检查原数据和日志。
+如果日志显示 `dek_missing`，请保留 `credentials.bin` 和原钥匙环。切换桌面
+环境后，检查当前 Secret Service 能否找到匹配的 `swpasskey store DEK` 条目。
+
+## 卸载
+
 卸载前可用 `systemctl --user stop swpasskeyd.service` 停止服务，再以管理员身份
 执行 `pacman -R swpasskey`。用户数据由用户自行保留。
