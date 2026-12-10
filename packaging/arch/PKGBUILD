@@ -1,6 +1,6 @@
 pkgname=swpasskey
 pkgver=0.2.0.r2.g68a40f5
-pkgrel=1
+pkgrel=2
 pkgdesc='TPM-backed virtual FIDO2 authenticator with desktop confirmation'
 arch=('x86_64')
 url='https://github.com/qjgoisz/swpasskey'
@@ -30,6 +30,8 @@ prepare() {
 }
 
 build() {
+  # Keep compiler-generated source locations relative to the build tree.
+  export CXXFLAGS="$CXXFLAGS -ffile-prefix-map=\"$srcdir\"=."
   cmake -S "$pkgname-$_commit" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=None -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
     -DSWPASSKEY_TPM=ON -DSWPASSKEY_LIBSECRET=ON -DSWPASSKEY_LIBNOTIFY=ON \

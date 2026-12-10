@@ -1,7 +1,7 @@
 pkgbase = swpasskey
 	pkgdesc = TPM-backed virtual FIDO2 authenticator with desktop confirmation
 	pkgver = 0.2.0.r2.g68a40f5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/qjgoisz/swpasskey
 	arch = x86_64
 	license = MIT

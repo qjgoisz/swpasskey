@@ -10,11 +10,9 @@ makepkg -s
 makepkg 会校验固定提交的源码归档和 OpenSSL 兼容补丁。CMake 使用 Arch 提供的
 Catch2、OpenSSL、tpm2-tss、libsecret 和 libnotify。Catch2 只用于构建与测试。
 
-安装需要管理员权限。在同一目录运行：
+使用 `pacman -U` 安装构建的软件包。
 
-```sh
-pacman -U ./swpasskey-0.2.0.r2.g68a40f5-1-x86_64.pkg.tar.zst
-```
+## 安装后验证
 
 首次安装后重启并登录图形桌面，使 UHID 和 udev 设备权限生效。以普通用户检查：
 
